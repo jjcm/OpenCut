@@ -1,7 +1,6 @@
 import { HeadContent, Scripts, createRootRoute, useRouter } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
-import { TooltipProvider } from '../components/ui/tooltip'
 
 import '../styles.css'
 
@@ -61,9 +60,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <TooltipProvider>
-          {children}
-        </TooltipProvider>
+        {children}
         <TanStackDevtools
           config={{
             position: 'bottom-right',

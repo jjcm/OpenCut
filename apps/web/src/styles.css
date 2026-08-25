@@ -6,7 +6,6 @@
    remove source(none)) when new components are actually used. */
 @source "./routes";
 @source "./router.tsx";
-@source "./components/ui/tooltip.tsx";
 @source "./lib";
 @source "./hooks";
 @import "tw-animate-css";
