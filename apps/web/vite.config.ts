@@ -13,7 +13,15 @@ const config = defineConfig({
     devtools(),
     cloudflare({ viteEnvironment: { name: 'ssr' } }),
     tailwindcss(),
-    tanstackStart(),
+    tanstackStart({
+      server: {
+        build: {
+          // Inline route CSS into the SSR HTML: removes the render-blocking
+          // stylesheet round trip on first visit.
+          inlineCss: true,
+        },
+      },
+    }),
     viteReact(),
   ],
 })
