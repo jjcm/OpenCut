@@ -1,4 +1,14 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
+
+/* Only scan files that actually ship in the client bundle. Unused
+   components in src/components/ui are tree-shaken from the JS build,
+   so their utility classes would be dead CSS. Add new paths here (or
+   remove source(none)) when new components are actually used. */
+@source "./routes";
+@source "./router.tsx";
+@source "./components/ui/tooltip.tsx";
+@source "./lib";
+@source "./hooks";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
