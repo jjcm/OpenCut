@@ -14,6 +14,15 @@ const config = defineConfig({
     cloudflare({ viteEnvironment: { name: 'ssr' } }),
     tailwindcss(),
     tanstackStart({
+      // Routes are static content today; prerender them to static HTML so
+      // requests skip per-request SSR.
+      prerender: {
+        enabled: true,
+        crawlLinks: true,
+        // Emit editor.html instead of editor/index.html so /editor is served
+        // directly without a trailing-slash redirect.
+        autoSubfolderIndex: false,
+      },
       server: {
         build: {
           // Inline route CSS into the SSR HTML: removes the render-blocking
